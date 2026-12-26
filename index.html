@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Montadar Abid Ali — C++ &amp; projekt</title>
+  <meta name="description" content="Projekt inom systemutveckling och webb av Montadar Abid Ali.">
+  <style>
+    :root { color-scheme: dark; --bg:#0b151b; --panel:#142630; --ink:#f3f5ed; --muted:#b3c4c4; --accent:#b6e6ce; --line:#385158; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family: "Segoe UI", system-ui, sans-serif; line-height:1.6; }
+    a { color:inherit; }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+    .wrap { width:min(1120px, calc(100% - 48px)); margin:auto; }
+    header { border-bottom:1px solid var(--line); }
+    nav { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:23px 0; }
+    .brand { font-weight:800; letter-spacing:.06em; text-decoration:none; }
+    .brand span { color:var(--accent); }
+    .navlinks { display:flex; gap:28px; font-size:.88rem; color:var(--muted); }
+    .navlinks a { text-decoration:none; }
+    .navlinks a:hover { color:var(--accent); }
+    .eyebrow { color:var(--accent); font-size:.75rem; font-weight:700; letter-spacing:.17em; text-transform:uppercase; }
+    .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:6vw; align-items:center; padding:100px 0 110px; }
+    h1, h2, h3, p { margin-top:0; }
+    h1 { font-size:clamp(3rem, 7.5vw, 6.3rem); line-height:.98; letter-spacing:-.055em; margin:.22em 0 .3em; }
+    h1 em { color:var(--accent); font-style:normal; }
+    .lead { color:var(--muted); font-size:1.15rem; max-width:36rem; }
+    .button { display:inline-block; padding:13px 20px; border:1px solid var(--accent); border-radius:3px; background:var(--accent); color:#0b151b; text-decoration:none; font-weight:700; margin-top:18px; }
+    .button:hover { background:#d2f3df; }
+    .visual { min-height:340px; background:linear-gradient(145deg,#28424a,#14262e); border:1px solid #49656b; padding:26px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
+    .visual:after { content:""; position:absolute; width:270px; height:270px; border:1px solid #90bdaf; border-radius:50%; right:-30px; top:50px; box-shadow:0 0 0 28px #ffffff08, 0 0 0 56px #ffffff08, 0 0 0 84px #ffffff08; }
+    .visual > * { z-index:1; }
+    .visual .big { font-size:clamp(3rem,7vw,5rem); line-height:1; font-weight:800; letter-spacing:-.06em; }
+    .visual .mono, .num, .tags { font-family:Consolas, monospace; font-size:.78rem; letter-spacing:.06em; color:var(--accent); }
+    section { padding:82px 0; border-top:1px solid var(--line); }
+    .section-head { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:32px; }
+    h2 { font-size:clamp(2rem,4vw,3.5rem); line-height:1.08; letter-spacing:-.04em; margin-bottom:0; }
+    .section-head p { color:var(--muted); margin:0; max-width:28rem; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .card { background:var(--panel); border:1px solid var(--line); padding:30px; display:flex; flex-direction:column; min-height:260px; }
+    .card.feature { grid-column:span 2; background:#d9eee1; color:#10272b; min-height:290px; }
+    .card.feature .num, .card.feature .tags { color:#315e57; }
+    .card.feature p { color:#31504e; max-width:48rem; }
+    .card h3 { font-size:1.8rem; letter-spacing:-.035em; line-height:1.1; margin:22px 0 12px; }
+    .card p { color:var(--muted); max-width:40rem; }
+    .card .tags { margin-top:auto; padding-top:20px; }
+    .card a { display:inline-block; align-self:flex-start; margin-top:22px; text-underline-offset:5px; font-weight:700; }
+    .about { display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+    .about p { color:var(--muted); font-size:1.06rem; }
+    footer { border-top:1px solid var(--line); padding:30px 0 50px; color:var(--muted); font-size:.85rem; }
+    .footer-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:18px; }
+    @media (max-width:700px) { .wrap { width:min(100% - 32px,1120px); } nav { align-items:flex-start; } .navlinks { gap:14px; flex-wrap:wrap; } .hero,.about { grid-template-columns:1fr; gap:36px; } .hero { padding:68px 0; } .visual { min-height:280px; } .grid { grid-template-columns:1fr; } .card.feature { grid-column:auto; } .section-head { display:block; } .section-head p { margin-top:18px; } section { padding:60px 0; } }
+    /* Finishing details */
+    body { background-image:radial-gradient(circle at 82% 8%, #20363c 0, transparent 32%); }
+    .brand { letter-spacing:.1em; }
+    .button, .card { transition:transform .2s ease, border-color .2s ease, background-color .2s ease; }
+    .button:hover { transform:translateY(-2px); }
+    .card:not(.feature):hover { transform:translateY(-4px); border-color:#8dbbac; }
+    .card.feature { position:relative; overflow:hidden; padding:40px 46% 40px 40px; background:linear-gradient(115deg,#e0f1e7,#bcd9ca); }
+    .card.feature::before { content:""; position:absolute; width:270px; height:270px; right:4%; top:6%; border:1px solid #679588; border-radius:50%; opacity:.55; }
+    .card.feature::after { content:""; position:absolute; right:10%; top:24%; width:190px; height:125px; border:1px solid #568476; background:repeating-linear-gradient(180deg,#b7d5c7 0 22px,#739e90 23px,#b7d5c7 24px 31px); box-shadow:12px 12px 0 #71998c44, 24px 24px 0 #71998c22; transform:rotate(-8deg); }
+    .tags { line-height:1.7; }
+    @media (max-width:700px) { .wrap { width:calc(100% - 32px); } .card.feature { padding:30px; } .card.feature::before, .card.feature::after { display:none; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button, .card { transition:none; } }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <nav class="wrap" aria-label="Huvudmeny">
+      <a class="brand" href="#top">MONTADAR <span> / </span> ABID ALI</a>
+      <div class="navlinks"><a href="#projekt">Projekt</a><a href="#om">Om mig</a><a href="https://github.com/Monty044">GitHub ↗</a></div>
+    </nav>
+  </header>
+  <main>
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Stockholm · C++-utvecklare</p>
+        <h1>C++<br><em>utvecklare.</em></h1>
+        <p class="lead">Jag bygger projekt med C++ och utforskar allt från operativsystem och databaser till webb.</p>
+        <a class="button" href="#projekt">Utforska projekten ↓</a>
+      </div>
+      <div class="visual" aria-label="Colony, ett operativsystemprojekt">
+        <div class="mono">UTVALT PROJEKT / 01</div>
+        <div><div class="big">Colony.</div><div class="mono">OPERATIVSYSTEM · C++ · ASSEMBLER</div></div>
+      </div>
+    </div>
+    <section id="projekt">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">01 / Arbete</p><h2>Utvalda projekt</h2></div><p>En blandning av lågnivå, data och gränssnitt — med kod som utgångspunkt.</p></div>
+        <div class="grid">
+          <article class="card feature">
+            <div class="num">01 / OPERATIVSYSTEM</div>
+            <h3>Colony</h3>
+            <p>Ett litet operativsystem byggt med C++ och assembler. Det går att navigera i systemet och ändra filer. Projektet testas i QEMU med Limine.</p>
+            <div class="tags">C++ / ASSEMBLER / QEMU / LIMINE</div>
+          </article>
+          <article class="card">
+            <div class="num">02 / DATA</div>
+            <h3>MontyDB</h3>
+            <p>En inbäddad key/value-databas i C++20 med diskbaserat B-träd och write-ahead-logg.</p>
+            <div class="tags">C++20 / B-TREE / LAGRING</div>
+            <a href="https://github.com/Monty044/MontyDB-project">Se på GitHub ↗</a>
+          </article>
+          <article class="card">
+            <div class="num">03 / GRÄNSSNITT</div>
+            <h3>Command Centre</h3>
+            <p>En dashboard för fordonstelemetri, väderstationer och nätverkshändelser, med ett C++20-kärnsystem och ett grafiskt gränssnitt.</p>
+            <div class="tags">C++20 / OPENGL / DEAR IMGUI</div>
+            <a href="https://github.com/Monty044/Commandcentree">Se på GitHub ↗</a>
+          </article>
+          <article class="card">
+            <div class="num">04 / WEBB</div>
+            <h3>Parking App</h3>
+            <p>En parkeringsapplikation byggd med TypeScript och React.</p>
+            <div class="tags">TYPESCRIPT / REACT</div>
+          </article>
+          <article class="card">
+            <div class="num">MER ATT UTFORSKA</div>
+            <h3>Fler projekt</h3>
+            <p>Se fler experiment och kod på min GitHub-profil.</p>
+            <a href="https://github.com/Monty044">Besök GitHub ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="om">
+      <div class="wrap about">
+        <div><p class="eyebrow">02 / Bakgrund</p><h2>Nyfiken på hur saker fungerar.</h2></div>
+        <div><p>Jag är C++-utvecklare i Stockholm. Under min praktik på Min Datorsupport byggde jag webbplatser med HTML, JavaScript och CSS.</p><p>Jag har också studerat AWS Cloud Developer vid JENSEN Yrkeshögskola och lär mig cybersäkerhet, inklusive bug bounty.</p><a class="button" href="https://github.com/Monty044">Hitta mig på GitHub ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>Montadar Abid Ali · Stockholm</span><a href="#top">Till toppen ↑</a></div></footer>
+</body>
+</html>
